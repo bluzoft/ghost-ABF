@@ -1,0 +1,118 @@
+<html lang="{{@site.locale}}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{meta_title}}</title>
+    <link rel="stylesheet" href="{{asset 'css/screen.css'}}" />
+    <style>
+        :root {
+            {{#match @custom.body_font "=" "Modern Sans"}}
+            --font-body: var(--font-sans);
+            {{/match}}
+            {{#match @custom.body_font "=" "Elegant Serif"}}
+            --font-body: var(--font-serif);
+            {{/match}}
+
+            {{#match @custom.heading_font "=" "Modern Sans"}}
+            --font-heading: var(--font-sans);
+            {{/match}}
+            {{#match @custom.heading_font "=" "Elegant Serif"}}
+            --font-heading: var(--font-serif);
+            {{/match}}
+        }
+    </style>
+    {{ghost_head}}
+  </head>
+  <body class="{{body_class}}">
+
+    <div class="site-wrapper">
+      <header class="site-header">
+        <div class="container">
+          <div class="site-nav-wrap">
+            <div class="site-nav-left">
+              <a class="site-nav-logo" href="{{@site.url}}">
+                {{#if @site.logo}}
+                  <img src="{{@site.logo}}" alt="{{@site.title}}" />
+                {{else}}
+                  {{@site.title}}
+                {{/if}}
+              </a>
+            </div>
+            <div class="site-nav-right">
+              <button class="gh-burger" aria-label="Open Menu">
+                <div class="gh-burger-box">
+                  <div class="gh-burger-inner"></div>
+                </div>
+              </button>
+              <div class="site-nav-content">
+                {{navigation}}
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main id="site-main" class="site-main">
+        {{{body}}}
+      </main>
+
+      <footer class="site-footer">
+        <div class="container">
+          <div class="site-footer-content">
+            <section class="copyright"><a
+                href="{{@site.url}}"
+              >{{@site.title}}</a>
+              &copy;
+              {{date format="YYYY"}}</section>
+            <nav class="site-footer-nav">
+              {{navigation type="secondary"}}
+            </nav>
+          </div>
+        </div>
+      </footer>
+
+      <div class="mobile-menu-overlay">
+        <div class="mobile-menu-content">
+          <div class="mobile-menu-header">
+             <button class="mobile-menu-close" aria-label="Close Menu">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+             </button>
+             <a class="mobile-menu-logo" href="{{@site.url}}">
+                {{#if @site.logo}}
+                  <img src="{{@site.logo}}" alt="{{@site.title}}" />
+                {{else}}
+                  {{@site.title}}
+                {{/if}}
+             </a>
+             <div class="mobile-menu-actions">
+                <a href="#search" class="mobile-search-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </a>
+                <a href="#/portal/signup" class="btn btn-sm">Join us</a>
+             </div>
+          </div>
+          
+          <nav class="mobile-nav">
+             {{navigation}}
+          </nav>
+
+          <div class="mobile-menu-footer">
+             <div class="mobile-social-links">
+                {{#if @site.facebook}}
+                    <a href="{{social_url @site.facebook}}" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+                {{/if}}
+                {{#if @site.twitter}}
+                    <a href="{{social_url @site.twitter}}" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg></a>
+                {{/if}}
+                <a href="#" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+                <a href="#" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg></a>
+             </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="{{asset 'js/mobile-menu.js'}}"></script>
+    {{ghost_foot}}
+  </body>
+</html>

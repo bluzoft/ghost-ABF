@@ -1,0 +1,30 @@
+{{!< default}}
+
+<div class="container">
+    <div class="hero-section">
+        {{#get "posts" limit="1" filter="featured:true" include="authors,tags"}}
+            {{#foreach posts}}
+                <article class="hero-post">
+                    {{#if feature_image}}
+                    <div class="hero-image">
+                        <img src="{{img_url feature_image size="l"}}" alt="{{title}}" />
+                    </div>
+                    {{/if}}
+                    <div class="hero-content">
+                        <h1 class="hero-title"><a href="{{url}}">{{title}}</a></h1>
+                        <p class="hero-excerpt">{{excerpt words="30"}}...</p>
+                        <a href="{{url}}" class="btn">Read Founder Story</a>
+                    </div>
+                </article>
+            {{/foreach}}
+        {{/get}}
+    </div>
+
+    <div class="post-feed grid">
+        {{#foreach posts}}
+            {{> "card"}}
+        {{/foreach}}
+    </div>
+
+    {{pagination}}
+</div>

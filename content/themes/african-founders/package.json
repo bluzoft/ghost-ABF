@@ -1,0 +1,78 @@
+{
+  "name": "african-founders",
+  "description": "A premium Ghost theme for African Billionaire Founders",
+  "demo": "https://africanfounders.com",
+  "version": "1.0.0",
+  "engines": {
+    "ghost": ">=5.0.0"
+  },
+  "license": "MIT",
+  "scripts": {
+    "dev": "ghost run",
+    "zip": "ghost-cli archive",
+    "test": "gscan ."
+  },
+  "author": {
+    "name": "Ghost User",
+    "email": "user@example.com",
+    "url": "https://example.com"
+  },
+  "gpm": {
+    "type": "theme",
+    "categories": [
+      "Magazine",
+      "Portfolio"
+    ]
+  },
+  "keywords": [
+    "ghost",
+    "theme",
+    "ghost-theme",
+    "magazine",
+    "portfolio"
+  ],
+  "config": {
+    "posts_per_page": 6,
+    "card_assets": true,
+    "custom": {
+      "body_font": {
+        "type": "select",
+        "options": [
+          "Modern Sans",
+          "Elegant Serif"
+        ],
+        "default": "Modern Sans",
+        "group": "homepage"
+      },
+      "heading_font": {
+        "type": "select",
+        "options": [
+          "Modern Sans",
+          "Elegant Serif"
+        ],
+        "default": "Modern Sans",
+        "group": "homepage"
+      }
+    },
+    "image_sizes": {
+      "xxs": {
+        "width": 30
+      },
+      "xs": {
+        "width": 100
+      },
+      "s": {
+        "width": 300
+      },
+      "m": {
+        "width": 600
+      },
+      "l": {
+        "width": 1000
+      },
+      "xl": {
+        "width": 2000
+      }
+    }
+  }
+}
