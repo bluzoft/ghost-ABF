@@ -3,7 +3,9 @@ routes:
 collections:
   /:
     permalink: /{slug}/
-    template: index
+    ## filter: 'tag:-[hash-portfolio,hash-kusi-doc]'
+    limit: 12
+    template: godo-template-grid
 
 taxonomies:
   tag: /tag/{slug}/
